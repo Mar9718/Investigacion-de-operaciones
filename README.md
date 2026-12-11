@@ -1,56 +1,71 @@
 # Investigación de Operaciones (IO)
 
-Aquí voy guardando mis notebooks y ejercicios de Investigación de Operaciones. En cada uno dejo el código, las gráficas y una explicación paso a paso de lo que hago y de los resultados que obtengo.
+Se reúnen notebooks y ejercicios de Investigación de Operaciones. En cada notebook se presentan el código, las gráficas y una explicación paso a paso del método y de los resultados.
 
 ## Notebooks disponibles
 
 ### Tutorial de NetworkX
 
-En este notebook resuelvo tres problemas de redes: árbol de expansión mínima, ruta más corta y flujo máximo. Primero construyo la red con los datos del ejercicio, después la resuelvo con NetworkX y dibujo la solución para ver cómo queda.
+Se resuelven tres problemas de redes con NetworkX. En cada caso se construye la red a partir de los datos del enunciado, se calcula la solución y se representa gráficamente.
 
-Voy explicando los comandos conforme los uso. También incluyo las imágenes del enunciado y las comprobaciones de cada resultado.
+Se explica cada comando al utilizarlo y se incluyen las imágenes del enunciado junto con las comprobaciones de los resultados.
 
 - [Ver el notebook en GitHub](notebooks/TutorialNetworkx.ipynb).
 - [Abrir el notebook en Google Colab](https://colab.research.google.com/github/Mar9718/Investigacion-de-operaciones/blob/main/notebooks/TutorialNetworkx.ipynb).
 
-En el primer inciso busco conectar todos los nodos con el menor costo total. En el segundo encuentro las rutas más cortas del nodo 1 al nodo 7. En el tercero calculo el flujo máximo con Edmonds–Karp y reviso que respete las capacidades y que el flujo que entra a cada nodo intermedio sea igual al que sale. Para comprobar que es máximo, comparo su valor con la capacidad de un corte mínimo. También muestro distintas formas de repartir el flujo que alcanzan ese mismo valor.
+En el primer inciso se obtiene un árbol de expansión mínima para conectar todos los nodos con el menor costo total. En el segundo se encuentran las rutas más cortas del nodo 1 al nodo 7. En el tercero se calcula el flujo máximo con Edmonds–Karp. Se comprueba que el flujo respete las capacidades de los arcos y que, en cada nodo intermedio, el flujo de entrada sea igual al de salida. La optimalidad se verifica al comparar el flujo con la capacidad de un corte mínimo. También se muestran distintas distribuciones del flujo que alcanzan el mismo valor.
 
-### Cadenas absorbentes: laberinto y tablero (Tarea 5)
+### Cadenas absorbentes en un laberinto y un tablero (Tarea 5)
 
-En este notebook resuelvo dos ejercicios mediante simulación. Incluyo el enunciado y la figura de cada uno, seguidos de su código, la comparación analítica y una interpretación de los resultados.
+Se resuelven dos ejercicios mediante simulación. Para cada uno se presentan el enunciado, la figura, el código, la comparación con la solución analítica y la interpretación de los resultados.
 
-En el laberinto elijo una puerta al azar y sigo hasta llegar a la comida o a la descarga. Como el enunciado no fija el compartimento inicial, calculo las probabilidades desde los estados 0 a 6 y destaco el inicio en 0. En el tablero comienzo en 1, aplico las escaleras y serpientes sin añadir tiradas y termino al alcanzar o rebasar 20. También aclaro cómo cambia la respuesta si se exige llegada exacta.
+En el laberinto se elige una puerta al azar en cada paso hasta llegar a la comida o a la descarga. Como en el enunciado se deja abierto el compartimento inicial, se calculan las probabilidades desde los estados 0 a 6 y se destaca el caso que parte de 0. En el tablero se parte de la casilla 1, se aplican las escaleras y las serpientes sin añadir tiradas y se termina al alcanzar o rebasar la casilla 20. También se explica cómo cambia el resultado al exigir la llegada exacta.
 
-Uso un millón de trayectorias completas por caso y la semilla `20261102`. Comparo las estimaciones con los valores analíticos y calculo el error estándar Monte Carlo. Para el promedio de tiradas también muestro un intervalo aproximado al 95%.
+Se simulan un millón de trayectorias completas por caso con la semilla `20261102`. Se comparan las estimaciones con los valores analíticos y se calcula el error estándar de Monte Carlo. Para el promedio de tiradas se presenta además un intervalo de confianza aproximado del 95 %.
 
 - [Ver el notebook en GitHub](notebooks/IO_Tarea5_Cadenas_absorbentes_simulacion.ipynb).
 - [Abrir el notebook en Google Colab](https://colab.research.google.com/github/Mar9718/Investigacion-de-operaciones/blob/main/notebooks/IO_Tarea5_Cadenas_absorbentes_simulacion.ipynb).
 - [Ver el enunciado original](materiales/Tarea5_Cadenas_absorbentes/enunciado_original.png).
 
-Desde 0 obtengo una probabilidad simulada de **0.499697**, frente al valor exacto **0.5**. Para el tablero obtengo **6.894569 tiradas**, frente a **6.898346651** analíticas, bajo la regla de alcanzar o rebasar 20.
+Al partir del estado 0 del laberinto se obtiene una probabilidad simulada de **0.499697**, frente al valor exacto de **0.5**. En el tablero, al terminar en la casilla 20 o después de ella, se obtiene un promedio de **6.894569 tiradas** por simulación, frente al valor analítico de **6.898346651**.
 
-## Cómo ejecuto los notebooks
+### Política de inventario de LubeCar (tercer parcial)
 
-Abro los notebooks en Google Colab con los enlaces de arriba y ejecuto las celdas de principio a fin. También puedo abrirlos en Jupyter con Python 3.
+Se resuelve el ejemplo 11.2-2 de la séptima edición de Taha con SymPy y `scipy.optimize`. Se compara el costo diario con y sin descuento para determinar cuánto aceite pedir y cuándo colocar el siguiente pedido.
 
-Los ejercicios de redes usan **NetworkX** y **Matplotlib**. Si necesito instalarlos en el notebook, ejecuto:
+Con los datos de la solución de Taha, conviene **pedir 1000 galones cuando queden 375**. El costo mínimo es de **482.50 dólares por día**. Las gráficas muestran el salto de precio al alcanzar el descuento y el nivel de inventario durante dos ciclos.
+
+- [Ver el notebook en GitHub](notebooks/IO_Tercer_Parcial_LubeCar.ipynb).
+- [Abrir el notebook en Google Colab](https://colab.research.google.com/github/Mar9718/Investigacion-de-operaciones/blob/main/notebooks/IO_Tercer_Parcial_LubeCar.ipynb).
+
+## Ejecución de los notebooks
+
+Los notebooks se pueden abrir en Google Colab mediante los enlaces de cada ejercicio o en Jupyter con Python 3. Las celdas se ejecutan en orden, desde la primera hasta la última.
+
+Para los ejercicios de redes se utilizan **NetworkX** y **Matplotlib**. Si se requiere instalarlos, se ejecuta la siguiente celda.
 
 ```python
 %pip install networkx matplotlib
 ```
 
-La simulación de cadenas absorbentes usa **NumPy** y **Numba**:
+Para la simulación de cadenas absorbentes se utilizan **NumPy** y **Numba**.
 
 ```python
 %pip install numpy numba
 ```
 
-Antes de repetir una ejecución completa, reinicio el kernel y ejecuto todas las celdas en orden. Las figuras de los enunciados están incluidas dentro de los notebooks.
+Para el ejercicio de inventarios se usan SymPy, SciPy, NumPy, pandas y Matplotlib.
+
+```python
+%pip install sympy scipy numpy pandas matplotlib
+```
+
+Antes de repetir una ejecución completa, se reinicia el kernel y se ejecutan todas las celdas en orden. Las figuras de los enunciados se incluyen en los notebooks correspondientes.
 
 ## Sobre los ejercicios
 
-En los ejercicios de redes trabajo con los datos del enunciado. Para el árbol de expansión mínima tomo la red sin dirección. Para las rutas más cortas y el flujo máximo sí respeto la dirección de los arcos.
+En los ejercicios de redes se utilizan los datos del enunciado. Para el árbol de expansión mínima se considera una red sin dirección. En los problemas de rutas más cortas y flujo máximo se conserva la dirección de los arcos.
 
-Al dibujar las redes uso semillas para que los nodos queden en las mismas posiciones cada vez que ejecuto el código. Esto solo fija cómo se ve la gráfica; los costos y las capacidades siguen siendo los del ejercicio.
+Al dibujar las redes se fija la semilla para conservar la posición de los nodos entre ejecuciones. Los costos y las capacidades de los arcos se toman del enunciado.
 
-En la simulación de cadenas absorbentes, la semilla fija los movimientos aleatorios. Cada recorrido continúa hasta la absorción; las probabilidades y los promedios son estimaciones sujetas a variación Monte Carlo.
+En la simulación de cadenas absorbentes se fija la semilla para reproducir los recorridos. Cada trayectoria se sigue hasta la absorción. Las probabilidades y los promedios se estiman por Monte Carlo y están sujetos a variación muestral.
